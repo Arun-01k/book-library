@@ -16,12 +16,13 @@ class Book {
     };
 }
 
+
 const myLibrary = [
   new Book('The Hobbit', 'J.R.R. Tolkien', 310, 'not read'),
   new Book('1984', 'George Orwell', 328, 'read'),
   new Book('Pride and Prejudice', 'Jane Austen', 279, 'read'),
   new Book('To Kill a Mockingbird', 'Harper Lee', 324, 'not read')
-];
+]; 
 
 
 function addBookToLibrary(title, author, pages, read) {
