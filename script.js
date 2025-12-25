@@ -1,3 +1,21 @@
+class Book {
+    constructor (title, author, pages, read) { 
+        this.id = crypto.randomUUID();
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
+    }
+
+    info() {
+        return `The ${this.title} by ${this.author}, ${this.pages} pages, ${this.read}`;
+    };
+
+    toggleStatus() {
+    this.read = this.read === 'read' ? 'not read' : 'read';
+    };
+}
+
 const myLibrary = [
   new Book('The Hobbit', 'J.R.R. Tolkien', 310, 'not read'),
   new Book('1984', 'George Orwell', 328, 'read'),
@@ -5,24 +23,6 @@ const myLibrary = [
   new Book('To Kill a Mockingbird', 'Harper Lee', 324, 'not read')
 ];
 
-function Book(title, author, pages, read) {
-    if (!new.target) {
-        throw Error("you must use 'new' operator to call this constructor");
-    }
-    this.id = crypto.randomUUID();
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
-}
-
-Book.prototype.info = function() {
-        return `The ${this.title} by ${this.author}, ${this.pages} pages, ${this.read}`;
-};
-
-Book.prototype.toggleStatus = function() {
-    this.read = this.read === 'read' ? 'not read' : 'read';
-}
 
 function addBookToLibrary(title, author, pages, read) {
     const books = new Book (title, author, pages, read);
